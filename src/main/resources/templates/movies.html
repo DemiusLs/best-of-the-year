@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Movies</title>
+</head>
+<body>
+    
+    <header></header>
+    <main>
+        <div>
+            <h1> Lista dei migliori film </h1>
+            <div>
+                <ul th:each="Movie : ${movieList}" >
+                    <li th:object="${Movie}">
+                        <span th:text="${Movie}"></span>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+
+</body> 
+</html>

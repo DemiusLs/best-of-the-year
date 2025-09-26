@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Songs</title>
+</head>
+<body>
+    
+    <header></header>
+    <main>
+        <div>
+            <h1> Lista delle migliori canzoni </h1>
+            <div>
+                <ul th:each="song : ${songList}" >
+                    <li th:object="${song}">
+                        <span th:text="${song.id}"></span>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+
+</body> 
+</html>
