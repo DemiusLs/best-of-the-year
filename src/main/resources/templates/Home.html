@@ -2,16 +2,28 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Home</title>
+    <th:block th:replace="~{fragments/fragmentBasic :: stylesCSS}"></th:block>
 </head>
 <body>
     
-    <header></header>
+    <header>
+        <th:block th:replace="~{fragments/fragmentBasic :: navigazione}"></th:block>
+    </header>
     <main>
-        <div>
-            <h1> Best of the year by [[${user}]]</h1>
-        </div>
+        <div class="container my-4">
+            <h1 class="text-center"> Best of the year by [[${user}]]</h1>
+            <div class="d-flex justify-content-center mb-2">
+                <img th:src="@{/hero.png}" class="hero img-fluid" alt="...">                
+            </div>
+            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Labore impedit et soluta corrupti assumenda nulla,
+                aperiam expedita nobis unde nihil veritatis vel ipsam sapiente? Explicabo laboriosam asperiores doloribus earum rem?
+            </p>        
+            
+            </div>
     </main>
     <footer></footer>
 
+
+    <th:block th:replace="~{fragments/fragmentBasic :: basicScripts}"></th:block>
 </body> 
 </html>

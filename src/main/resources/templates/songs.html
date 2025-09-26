@@ -2,17 +2,21 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Songs</title>
+    <th:block th:replace="~{fragments/fragmentBasic :: stylesCSS}"></th:block>
 </head>
 <body>
     
-    <header></header>
+    <header>
+        <th:block th:replace="~{fragments/fragmentBasic :: navigazione}"></th:block>
+    </header>
     <main>
         <div>
             <h1> Lista delle migliori canzoni </h1>
-            <div>
-                <ul th:each="song : ${songList}" >
-                    <li th:object="${song}">
-                        <span th:text="${song}"></span>
+            <div class="container ">
+                
+                <ul class="row g-2">
+                    <li th:each="song : ${songList}" class="cleanLi col-4">                        
+                        <th:block th:replace="~{fragments/fragmentBasic :: card(${song},'Song')}"></th:block>
                     </li>
 
                 </ul>
@@ -20,6 +24,6 @@
         </div>
     </main>
     <footer></footer>
-
+    <th:block th:replace="~{fragments/fragmentBasic :: basicScripts}"></th:block>
 </body> 
 </html>
