@@ -7,6 +7,7 @@ import org.lessons.java.spring.best_of_the_year.model.Song;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
@@ -26,11 +27,35 @@ public class HomeController {
         return  "movies";
     }
 
+    @GetMapping("/movies/{id}")
+    public String SingleMovie(Model model,@PathVariable("id") int movieId){
+        ArrayList<Movie> movieList = getBestMovies();
+        
+        for (Movie movie : movieList) {
+            if(movie.getId() == movieId){
+                model.addAttribute("movie" , movie);
+            }
+        }
+        return "singleMovie";
+    }
+
     @GetMapping("/songs")
     public String Songs(Model model){ 
         model.addAttribute("songList", getBestSongs());
         return  "songs";
     }
+    @GetMapping("/songs/{id}")
+    public String SingleSong(Model model,@PathVariable("id") int songId){
+        ArrayList<Song> sognList = getBestSongs();
+        
+        for (Song song : sognList) {
+            if(song.getId() == songId){
+                model.addAttribute("song" , song);
+            }
+        }
+        return "singleSong";
+    }
+
 
     private ArrayList<Movie>  getBestMovies(){
 
@@ -50,9 +75,9 @@ public class HomeController {
     private ArrayList<Song>  getBestSongs(){
 
         ArrayList<Song> SongList = new ArrayList<>();
-        SongList.add(new Song(1, "Inception"));
-        SongList.add(new Song(2, "Interstellar"));
-        SongList.add(new Song(3, "The Matrix"));
+        SongList.add(new Song(1, "Wind"));
+        SongList.add(new Song(2, "Imagine"));
+        SongList.add(new Song(3, "Snow"));
         return  SongList;
 
         //      return List.of(

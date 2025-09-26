@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Movie</title>
+</head>
+<body>
+    
+    <header></header>
+    <main>
+        <div>
+            <h1 th:unless="${movie == null}"> Presentazione del film  [[${movie}]]</h1>
+            <h1 th:if="${movie == null}"> Id del film non presente nel database</h1>
+        </div>
+    </main>
+    <footer></footer>
+
+</body> 
+</html>
